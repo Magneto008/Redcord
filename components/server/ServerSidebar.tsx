@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import Separator from "./utils/Separator";
+// import Separator from "./utils/Separator";
 import { db } from "@/lib/db";
 import { currentProfile } from "@/lib/current-profile";
-import { ChannelType } from "@prisma/client";
+// import { ChannelType } from "@prisma/client";
 import ServerHeader from "./ServerHeader";
 
 type ServerSidebarProps = {
@@ -25,18 +25,18 @@ const ServerSidebar = async ({ serverId }: ServerSidebarProps) => {
     },
   });
 
-  const textChannels = server?.channels.filter(
-    (channel) => channel.type === ChannelType.TEXT
-  );
-  const audioChannels = server?.channels.filter(
-    (channel) => channel.type === ChannelType.AUDIO
-  );
-  const videoChannels = server?.channels.filter(
-    (channel) => channel.type === ChannelType.VIDEO
-  );
-  const members = server?.members.filter(
-    (member) => member.profileId !== profile.id
-  );
+  // const textChannels = server?.channels.filter(
+  //   (channel) => channel.type === ChannelType.TEXT
+  // );
+  // const audioChannels = server?.channels.filter(
+  //   (channel) => channel.type === ChannelType.AUDIO
+  // );
+  // const videoChannels = server?.channels.filter(
+  //   (channel) => channel.type === ChannelType.VIDEO
+  // );
+  // const members = server?.members.filter(
+  //   (member) => member.profileId !== profile.id
+  // );
 
   if (!server) {
     return redirect("/");
