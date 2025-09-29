@@ -42,6 +42,8 @@ const ServerIcon = ({ id, imageUrl, name }: ServerIconProps) => {
             }
             alt="Channel"
             fill
+            sizes="h-12 w-12"
+            priority
           />
         </div>
       </button>
