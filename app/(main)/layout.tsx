@@ -6,7 +6,7 @@ const MainLayout = async ({ children }: { children: React.ReactNode }) => {
       <div className="hidden md:flex h-full w-18 fixed flex-col z-30 inset-y-0 bg-gray-700">
         <Sidebar />
       </div>
-      <main className="md:pl-18 ">{children}</main>
+      <main className="md:pl-18 h-full">{children}</main>
     </div>
   );
 };

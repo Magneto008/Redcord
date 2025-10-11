@@ -24,7 +24,7 @@ const Sidebar = async () => {
   });
 
   return (
-    <div className="space-y-4 flex flex-col items-center h-full text-primary w-full bg-[#E1E1E1] dark:bg-[#1E1F22] py-3">
+    <div className="space-y-4 flex flex-col items-center h-full text-primary w-full bg-[#E3E5E8] dark:bg-[#1E1F22] py-3">
       <Action />
       <hr className="h-0.4 w-10 mx-auto bg-zinc-900 dark:bg-zinc-700 rounded-md" />
       <ScrollArea className="flex-1 w-full">

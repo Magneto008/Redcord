@@ -1,7 +1,6 @@
 import { currentProfile } from "@/lib/current-profile";
 import { db } from "@/lib/db";
 import ServerSidebar from "@/components/server/ServerSidebar";
-import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
 const ServerIdLayout = async ({
@@ -12,11 +11,10 @@ const ServerIdLayout = async ({
   params: Promise<{ serverId: string }>;
 }) => {
   const profile = await currentProfile();
-  const { redirectToSignIn } = await auth();
   const { serverId } = await params;
 
   if (!profile) {
-    return redirectToSignIn();
+    return redirect("/sign-in");
   }
 
   const server = await db.server.findUnique({

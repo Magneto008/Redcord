@@ -68,20 +68,29 @@ const ServerHeader = ({ server, role }: ServerHeaderProps) => {
           </DropdownMenuItem>
         )}
         {isModerator && (
-          <DropdownMenuItem className="text-sm px-3 py-2 cursor-pointer">
+          <DropdownMenuItem
+            onClick={() => onOpen("createChannel")}
+            className="text-sm px-3 py-2 cursor-pointer"
+          >
             Create Channel
             <PlusCircle className="ml-auto h-4 w-4" />
           </DropdownMenuItem>
         )}
         {isModerator && <DropdownMenuSeparator />}
         {isAdmin && (
-          <DropdownMenuItem className="text-sm text-rose-500 hover:!text-rose-400 px-3 py-2 cursor-pointer">
+          <DropdownMenuItem
+            onClick={() => onOpen("deleteServer", { server })}
+            className="text-sm text-rose-500 hover:!text-rose-400 px-3 py-2 cursor-pointer"
+          >
             Delete Server
             <Trash className="text-rose-500 hover:!text-rose-400 ml-auto h-4 w-4" />
           </DropdownMenuItem>
         )}
         {!isAdmin && (
-          <DropdownMenuItem className="text-sm text-rose-500 hover:!text-rose-400 px-3 py-2 cursor-pointer">
+          <DropdownMenuItem
+            onClick={() => onOpen("leaveServer", { server })}
+            className="text-sm text-rose-500 hover:!text-rose-400 px-3 py-2 cursor-pointer"
+          >
             Leave Server
             <LogOut className="text-rose-500 hover:!text-rose-400 ml-auto h-4 w-4" />
           </DropdownMenuItem>

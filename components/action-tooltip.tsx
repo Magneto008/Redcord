@@ -18,16 +18,14 @@ const ActionTooltip = ({
   align,
 }: ActionTooltipProps) => {
   return (
-    <div>
-      <Tooltip delayDuration={50}>
-        <TooltipTrigger asChild>{children}</TooltipTrigger>
-        <TooltipContent side={side} align={align}>
-          <p className="text-sm font-semibold capitalize">
-            {label.toLocaleLowerCase()}
-          </p>
-        </TooltipContent>
-      </Tooltip>
-    </div>
+    <Tooltip delayDuration={50}>
+      <TooltipTrigger asChild>{children}</TooltipTrigger>
+      <TooltipContent side={side} align={align}>
+        <p className="text-sm font-semibold capitalize">
+          {label.toLocaleLowerCase()}
+        </p>
+      </TooltipContent>
+    </Tooltip>
   );
 };
 

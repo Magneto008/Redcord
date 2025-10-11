@@ -16,7 +16,10 @@ export const ourFileRouter = {
     .onUploadComplete(() => {}),
   messageFile: f(["image", "pdf"])
     .middleware(() => handleAuth())
-    .onUploadComplete(() => {}),
+    .onUploadComplete(({ file }) => {
+      console.log("Upload complete for", file.name);
+      console.log("File type:", file.type); // e.g., image/png, application/pdf
+    }),
 } satisfies FileRouter;
 
 export type OurFileRouter = typeof ourFileRouter;

@@ -60,7 +60,6 @@ const InitialModal = () => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(values),
-        credentials: "include",
       });
 
       form.reset();

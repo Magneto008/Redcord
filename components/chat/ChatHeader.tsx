@@ -1,0 +1,31 @@
+import { Hash } from "lucide-react";
+import MobileToggle from "../mobile-toggle";
+import UserAvatar from "../user-avatar";
+import SocketIndicator from "../socket-indicator";
+
+type ChatHeaderProps = {
+  serverId: string;
+  name: string;
+  type: "channel" | "conversation";
+  imageUrl?: string;
+};
+
+const ChatHeader = ({ serverId, name, type, imageUrl }: ChatHeaderProps) => {
+  return (
+    <div className="text-md font-semibold px-3 flex items-center h-12 border-neutral-200 dark:border-neutral-800 border-b-2 hover:bg-zinc-700/10 dark:hover:bg-zinc-700/50">
+      <MobileToggle serverId={serverId} />
+      {type === "channel" && (
+        <Hash className="size-5 text-zinc-500 dark:text-zinc-400 mr-2" />
+      )}
+      {type === "conversation" && (
+        <UserAvatar src={imageUrl} className="size-8 mr-2" />
+      )}
+      <p className="text-black dark:text-white font-semibold">{name}</p>
+      <div className="flex items-center ml-auto">
+        <SocketIndicator />
+      </div>
+    </div>
+  );
+};
+
+export default ChatHeader;

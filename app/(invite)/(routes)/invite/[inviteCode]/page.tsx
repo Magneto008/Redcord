@@ -15,9 +15,6 @@ const InviteCodePage = async ({ params }: InviteCodePageProps) => {
   if (!profile) {
     return redirect("/sign-in");
   }
-  if (!inviteCode) {
-    return redirect("/");
-  }
 
   const existingServer = await db.server.findFirst({
     where: {

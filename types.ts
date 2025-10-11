@@ -1,5 +1,17 @@
+import { Server as HttpServer } from "http";
+import { Server as SocketIOServer } from "socket.io";
+import { Socket } from "net";
+import { NextApiResponse } from "next";
 import { Server, Member, Profile } from "@prisma/client";
 
 export type ServerWithMembersWithProfiles = Server & {
   members: (Member & { profile: Profile })[];
+};
+
+export type NextApiResponseServerIo = NextApiResponse & {
+  socket: Socket & {
+    server: HttpServer & {
+      io: SocketIOServer;
+    };
+  };
 };
