@@ -2,6 +2,7 @@ import { Hash } from "lucide-react";
 import MobileToggle from "../mobile-toggle";
 import UserAvatar from "../user-avatar";
 import SocketIndicator from "../socket-indicator";
+import { ChatVideoButton } from "./ChatVideoButton";
 
 type ChatHeaderProps = {
   serverId: string;
@@ -22,6 +23,7 @@ const ChatHeader = ({ serverId, name, type, imageUrl }: ChatHeaderProps) => {
       )}
       <p className="text-black dark:text-white font-semibold">{name}</p>
       <div className="flex items-center ml-auto">
+        {type === "conversation" && <ChatVideoButton />}
         <SocketIndicator />
       </div>
     </div>
