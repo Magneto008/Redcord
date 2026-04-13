@@ -1,10 +1,11 @@
 "use client";
 
-import { LiveKitRoom, VideoConference } from "@livekit/components-react";
+import { LiveKitRoom, DisconnectButton, TrackToggle, useTracks, ParticipantTile } from "@livekit/components-react";
 import { useEffect, useState } from "react";
 import "@livekit/components-styles";
 import { useUser } from "@clerk/nextjs";
 import { Loader2 } from "lucide-react";
+import { Track } from "livekit-client";
 
 type MediaRoomProps = {
   chatId: string;
@@ -51,7 +52,37 @@ export const MediaRoom = ({ chatId, video, audio }: MediaRoomProps) => {
       video={video}
       audio={audio}
     >
-      <VideoConference />
+      <div className="flex flex-col h-full">
+        <div className="flex-1">
+          <VideoConferenceGrid />
+        </div>
+        <div className="h-16 border-t border-zinc-700 dark:border-zinc-600 bg-zinc-900 dark:bg-zinc-800 flex items-center justify-center gap-4 px-4">
+          <TrackToggle source={Track.Source.Microphone} />
+          <TrackToggle source={Track.Source.Camera} />
+          <DisconnectButton>
+            <div className="bg-red-500 hover:bg-red-600 text-white rounded-md px-4 py-2 text-sm font-medium transition-colors cursor-pointer">
+              Leave Call
+            </div>
+          </DisconnectButton>
+        </div>
+      </div>
     </LiveKitRoom>
   );
 };
+
+function VideoConferenceGrid() {
+  const tracks = useTracks(
+    [
+      { source: Track.Source.Camera, withPlaceholder: false },
+      { source: Track.Source.ScreenShare, withPlaceholder: false },
+    ]
+  );
+
+  return (
+    <div className="grid grid-cols-2 gap-2 h-full">
+      {tracks.map((track) => (
+        <ParticipantTile key={track.participant.identity} trackRef={track} />
+      ))}
+    </div>
+  );
+}
