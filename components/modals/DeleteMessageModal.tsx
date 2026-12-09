@@ -10,12 +10,14 @@ import {
 } from "@/components/ui/dialog";
 
 import { useModal } from "@/hooks/useModalStore";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "../ui/button";
 import { useState } from "react";
 import qs from "query-string";
 
 const DeleteMessageModal = () => {
   const { isOpen, onClose, type, data } = useModal();
+  const queryClient = useQueryClient();
 
   const isModalOpen = isOpen && type === "deleteMessage";
   const { apiUrl, query } = data;
@@ -36,6 +38,11 @@ const DeleteMessageModal = () => {
 
       if (!res.ok) {
         throw new Error("Failed to delete message");
+      }
+
+      const chatId = query?.channelId || query?.conversationId;
+      if (chatId) {
+        await queryClient.invalidateQueries({ queryKey: [`chat:${chatId}`] });
       }
 
       onClose();

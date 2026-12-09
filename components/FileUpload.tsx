@@ -5,7 +5,7 @@ import { UploadDropzone } from "@uploadthing/react";
 
 import { FileIcon, X } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type FileUploadProps = {
   endpoint: keyof OurFileRouter;
@@ -20,8 +20,35 @@ export default function FileUpload({
 }: FileUploadProps) {
   const [fileType, setFileType] = useState<string>("");
 
-  const isImage = fileType.startsWith("image/");
-  const isPdf = fileType === "application/pdf";
+  useEffect(() => {
+    if (!value || fileType) return;
+
+    const cleanUrl = value.split("?")[0].toLowerCase();
+    if (cleanUrl.endsWith(".pdf")) {
+      setFileType("application/pdf");
+      return;
+    }
+
+    if (endpoint === "serverImage") {
+      setFileType("image/*");
+      return;
+    }
+
+    fetch(value, { method: "HEAD" })
+      .then((res) => {
+        const type = res.headers.get("content-type") || "";
+        if (type) setFileType(type);
+      })
+      .catch(() => {});
+  }, [value, fileType, endpoint]);
+
+  const isPdf =
+    fileType === "application/pdf" ||
+    value?.split("?")[0].toLowerCase().endsWith(".pdf");
+  const isImage =
+    !isPdf &&
+    (fileType.startsWith("image/") ||
+      (Boolean(value) && endpoint === "serverImage"));
 
   if (value && isImage) {
     return (

@@ -22,13 +22,26 @@ export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
-    const socketInstance = (ClientIO as any)(
-      process.env.NEXT_PUBLIC_SITE_URL!,
-      {
-        path: "/api/socket/io",
-        addTrailingSlash: false,
-      }
-    );
+    const isLocalHost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    const externalSocketUrl = process.env.NEXT_PUBLIC_SOCKET_URL;
+
+    // Vercel serverless functions cannot hold persistent Socket.IO connections;
+    // skip connecting unless running locally or against an external socket server.
+    if (!externalSocketUrl && !isLocalHost) {
+      return;
+    }
+
+    const socketUrl =
+      externalSocketUrl ||
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      window.location.origin;
+
+    const socketInstance = ClientIO(socketUrl, {
+      path: "/api/socket/io",
+      addTrailingSlash: false,
+    });
 
     socketInstance.on("connect", () => {
       setIsConnected(true);

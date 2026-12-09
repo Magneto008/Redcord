@@ -16,24 +16,42 @@ type MediaRoomProps = {
 export const MediaRoom = ({ chatId, video, audio }: MediaRoomProps) => {
   const { user } = useUser();
   const [token, setToken] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!user?.firstName || !user?.lastName) return;
+    if (!user) return;
 
-    const name = `${user.firstName} ${user.lastName}`;
+    const name =
+      [user.firstName, user.lastName].filter(Boolean).join(" ") ||
+      user.username ||
+      user.primaryEmailAddress?.emailAddress ||
+      user.id;
 
     (async () => {
       try {
         const response = await fetch(
-          `/api/livekit?room=${chatId}&username=${name}`
+          `/api/livekit?room=${encodeURIComponent(chatId)}&username=${encodeURIComponent(name)}`
         );
         const data = await response.json();
+        if (data.error) {
+          setError(data.error);
+          return;
+        }
         setToken(data.token);
-      } catch (error) {
-        console.error(error);
+      } catch (err) {
+        console.error("Failed to get token:", err);
+        setError("Failed to connect to video");
       }
     })();
-  }, [user?.firstName, user?.lastName, chatId]);
+  }, [user, chatId]);
+
+  if (error) {
+    return (
+      <div className="flex flex-col justify-center items-center flex-1">
+        <p className="text-red-500 text-sm">{error}</p>
+      </div>
+    );
+  }
 
   if (token === "")
     return (
@@ -81,7 +99,10 @@ function VideoConferenceGrid() {
   return (
     <div className="grid grid-cols-2 gap-2 h-full">
       {tracks.map((track) => (
-        <ParticipantTile key={track.participant.identity} trackRef={track} />
+        <ParticipantTile
+          key={`${track.participant.identity}-${track.source}`}
+          trackRef={track}
+        />
       ))}
     </div>
   );

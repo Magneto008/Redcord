@@ -29,6 +29,16 @@ const InviteCodePage = async ({ params }: InviteCodePageProps) => {
 
   if (existingServer) redirect(`/servers/${existingServer.id}`);
 
+  const targetServer = await db.server.findUnique({
+    where: {
+      inviteCode: inviteCode,
+    },
+  });
+
+  if (!targetServer) {
+    return redirect("/");
+  }
+
   const server = await db.server.update({
     where: {
       inviteCode: inviteCode,

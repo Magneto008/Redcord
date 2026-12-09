@@ -89,13 +89,13 @@ const CreateChannelModal = () => {
         body: JSON.stringify(values),
       });
 
+      if (!res?.ok) {
+        throw new Error("Failed to create channel");
+      }
+
       form.reset();
       router.refresh();
       onClose();
-
-      if (!res?.ok) {
-        throw new Error("Failed to create server");
-      }
     } catch (error) {
       console.error("Error submitting form:", error);
     }
@@ -149,7 +149,7 @@ const CreateChannelModal = () => {
                     <Select
                       disabled={isLoading}
                       onValueChange={field.onChange}
-                      defaultValue={field.value}
+                      value={field.value}
                     >
                       <FormControl>
                         <SelectTrigger className="!bg-zinc-300/50 border-0 focus:ring-0 text-black focus-visible:ring-offset-0 capitalize outline-none w-full">

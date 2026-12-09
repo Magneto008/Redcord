@@ -15,6 +15,7 @@ import { FormField, FormControl, FormItem, Form } from "../ui/form";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { useModal } from "@/hooks/useModalStore";
+import { useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 
@@ -59,6 +60,7 @@ export default function ChatItem({
   const router = useRouter();
 
   const { onOpen } = useModal();
+  const queryClient = useQueryClient();
 
   const onMemberClick = () => {
     if (member.id === currentMember.id) {
@@ -108,6 +110,11 @@ export default function ChatItem({
 
       if (!res?.ok) {
         throw new Error("Failed to send message");
+      }
+
+      const chatId = socketQuery?.channelId || socketQuery?.conversationId;
+      if (chatId) {
+        await queryClient.invalidateQueries({ queryKey: [`chat:${chatId}`] });
       }
 
       form.reset();

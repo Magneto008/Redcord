@@ -61,13 +61,13 @@ const CreateServerModal = () => {
         credentials: "include",
       });
 
-      form.reset();
-      router.refresh();
-      onClose();
-
       if (!res?.ok) {
         throw new Error("Failed to create server");
       }
+
+      form.reset();
+      router.refresh();
+      onClose();
     } catch (error) {
       console.error("Error submitting form:", error);
     }

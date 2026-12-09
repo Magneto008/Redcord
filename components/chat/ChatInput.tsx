@@ -8,6 +8,7 @@ import { Plus } from "lucide-react";
 import { Input } from "../ui/input";
 import qs from "query-string";
 import { useModal } from "@/hooks/useModalStore";
+import { useQueryClient } from "@tanstack/react-query";
 import EmojiPicker from "../EmojiPicker";
 
 type ChatInputProps = {
@@ -23,6 +24,7 @@ const formSchema = z.object({
 
 const ChatInput = ({ apiUrl, query, name, type }: ChatInputProps) => {
   const { onOpen } = useModal();
+  const queryClient = useQueryClient();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -50,6 +52,11 @@ const ChatInput = ({ apiUrl, query, name, type }: ChatInputProps) => {
 
       if (!res?.ok) {
         throw new Error("Failed to send message");
+      }
+
+      const chatId = query?.channelId || query?.conversationId;
+      if (chatId) {
+        await queryClient.invalidateQueries({ queryKey: [`chat:${chatId}`] });
       }
 
       form.reset();

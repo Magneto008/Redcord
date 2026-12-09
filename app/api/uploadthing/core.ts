@@ -4,10 +4,10 @@ import { auth } from "@clerk/nextjs/server";
 
 const f = createUploadthing();
 
-const handleAuth = () => {
-  const userId = auth();
+const handleAuth = async () => {
+  const { userId } = await auth();
   if (!userId) throw new UploadThingError("Unauthorized");
-  return { userId: userId };
+  return { userId };
 };
 
 export const ourFileRouter = {

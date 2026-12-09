@@ -24,6 +24,7 @@ import { useForm } from "react-hook-form";
 import FileUpload from "../FileUpload";
 import { useRouter } from "next/navigation";
 import { useModal } from "@/hooks/useModalStore";
+import { useQueryClient } from "@tanstack/react-query";
 
 const formSchema = z.object({
   fileUrl: z.string().min(1, {
@@ -33,6 +34,7 @@ const formSchema = z.object({
 
 const MessageFileModal = () => {
   const { isOpen, onClose, type, data } = useModal();
+  const queryClient = useQueryClient();
 
   const isModalOpen = isOpen && type === "messageFile";
   const router = useRouter();
@@ -68,13 +70,18 @@ const MessageFileModal = () => {
         body: JSON.stringify({ ...values, content: values.fileUrl }),
       });
 
-      form.reset();
-      router.refresh();
-      handleClose();
-
       if (!res?.ok) {
         throw new Error("Failed to send message");
       }
+
+      const chatId = query?.channelId || query?.conversationId;
+      if (chatId) {
+        await queryClient.invalidateQueries({ queryKey: [`chat:${chatId}`] });
+      }
+
+      form.reset();
+      router.refresh();
+      handleClose();
     } catch (error) {
       console.error("Error submitting form:", error);
     }
